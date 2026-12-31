@@ -1,4 +1,7 @@
 name: FPGA Tests
+concurrency:
+  group: instabox-sandbox-${{ github.workflow }}
+  cancel-in-progress: false
 
 on:
   push:
@@ -11,7 +14,7 @@ on:
 jobs:
   test-fpga:
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-ci') }}
-    runs-on: [self-hosted, linux, intel-fpga, xilinx-fpga]
+    runs-on: instabox-medium
     steps:
     - uses: actions/checkout@v2
       with:
