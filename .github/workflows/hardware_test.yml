@@ -1,8 +1,11 @@
 name: DaCe RTL hardware emulation
+concurrency:
+  group: instabox-sandbox-${{ github.workflow }}
+  cancel-in-progress: false
 on: workflow_dispatch
 jobs:
   test-rtl:
-    runs-on: [self-hosted, linux, xilinx-fpga]
+    runs-on: instabox-medium
     steps:
     - uses: actions/checkout@v2
       with:
